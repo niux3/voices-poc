@@ -1,0 +1,27 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file: .env
+    environment:
+      DB_PATH: /data/voices.db
+      GAMES_DB_PATH: /data/games.db
+    volumes:
+      - ./backend/app:/app/app      # hot reload du code
+      - ./backend/tests:/app/tests
+      - ./data:/data           # persistance de la base SQLite
+      - ./voices:/voices            # voix Piper (.onnx + .onnx.json)
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    environment:
+      BACKEND_URL: http://backend:8000
+    volumes:
+      - ./frontend/src:/app/src     # hot reload du code
+      - ./frontend/index.html:/app/index.html
+    ports:
+      - "5173:5173"
