@@ -6,7 +6,7 @@ from langchain_community.vectorstores import SQLiteVec
 API_URL = "https://www.freetogame.com/api/games"
 DB_PATH = os.getenv("GAMES_DB_PATH", "/data/games.db")
 TABLE_NAME = "freetogame"
-NEMOTRON_EMBED = 'nvidia/nemotron-3.5-embed-1b'
+NEMOTRON_EMBED = os.getenv("EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b")
 
 
 def get_vector_store():

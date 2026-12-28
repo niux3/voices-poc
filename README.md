@@ -10,7 +10,7 @@ Assistant vocal de bout en bout : **STT → RAG → LLM streaming → TTS**.
 
 ```bash
 cp .env.example .env   # renseigner NVIDIA_API_KEY
-docker compose up --build
+docker compose up -d --build --wait
 ```
 
 - Backend : http://localhost:8000 (docs : /docs)

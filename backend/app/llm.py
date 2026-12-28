@@ -14,6 +14,13 @@ EMOJI_RE = re.compile(
     "]+",
     flags=re.UNICODE,
 )
+LLM_MODEL = os.getenv("LLM_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+SYSTEM_PROMPT = os.getenv(
+    "SYSTEM_PROMPT",
+    "Tu es un assistant vocal sympathique. Réponds en français, de façon concise "
+    "et naturelle, comme dans une conversation orale. Tu ne dois pas insérer "
+    "d'emoticon ou emoji !",
+)
 
 
 def strip_emojis(text: str) -> str:
@@ -23,22 +30,16 @@ def strip_emojis(text: str) -> str:
 @lru_cache
 def get_llm() -> ChatNVIDIA:
     # La clé est lue depuis la variable d'environnement ANTHROPIC_API_KEY
-    # nemotron = 'nvidia/nemotron-3-ultra-550b-a55b'
-    nemotron = 'nvidia/nemotron-3.5-super-vl-120b-a12b'
     model = ChatNVIDIA(
-        model=nemotron,
+        model=LLM_MODEL,
         temperature=0.2,
-        max_tokens=1000
+        max_tokens=int(os.getenv("LLM_MAX_TOKENS", "1000")),
     )
     return model
 
 
 def build_messages(history: list[dict], user_text: str, context: str = "") -> list[BaseMessage]:
-    system_content = (
-        "Tu es un assistant vocal sympathique. Réponds en français, de façon concise "
-        "et naturelle, comme dans une conversation orale. Tu ne dois pas insérer "
-        "d'emoticon ou emoji !"
-    )
+    system_content = SYSTEM_PROMPT
     if context:
         system_content += (
             "\n\nUtilise UNIQUEMENT le contexte ci-dessous pour répondre. "
