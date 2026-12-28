@@ -75,7 +75,11 @@ docker-compose.yml
 
 
 ```bash
+# backend
 docker compose exec backend pytest -v
+
+# frontend 
+docker compose exec frontend npm test
 ```
 
 ## License 
