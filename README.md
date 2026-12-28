@@ -84,4 +84,4 @@ docker compose exec frontend npm test
 
 ## License 
 
-CC BY-NC-SA 4.0 — voir LICENSE.
+CC BY-NC-SA 4.0 — voir [LICENSE](./LICENSE).
