@@ -14,7 +14,7 @@ docker compose up --build
 ```
 
 - Backend : http://localhost:8000 (docs : /docs)
-- Frontend : http://localhost:5173 (Chrome ou Edge — la Web Speech API n'existe pas dans Firefox)
+- Frontend : http://localhost:5173 (Chrome ou Edge ou Firefox)
 
 ## Fonctionnement
 
