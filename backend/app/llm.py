@@ -24,7 +24,7 @@ SYSTEM_PROMPT = os.getenv(
 
 
 def strip_emojis(text: str) -> str:
-    return " ".join(EMOJI_RE.sub("", text).split())
+    return EMOJI_RE.sub("", text)
 
 
 @lru_cache

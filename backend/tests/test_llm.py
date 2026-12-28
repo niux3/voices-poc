@@ -2,7 +2,7 @@ from app.llm import build_messages, strip_emojis
 
 
 def test_strip_emojis():
-    assert strip_emojis("Bonjour 😀").strip() == 'Bonjour'
+    assert strip_emojis("Bonjour 😀") == 'Bonjour '
     assert strip_emojis("Hello 🌍!") == "Hello !"
     assert strip_emojis("Sans emoji") == "Sans emoji"
 
