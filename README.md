@@ -1,5 +1,46 @@
 # Voices — Assistant vocal RAG (POC)
 
+## Contexte et cas d'usage
+
+Ce POC est un **assistant vocal RAG** : il transcrit une question, cherche le contexte pertinent dans une base (RAG), génère une réponse en streaming (LLM) et la restitue à voix haute.
+
+Le domaine choisi — les jeux vidéo FreeToGame — est **un prétexte** pour valider le pipeline. Le même pipeline se transpose à n'importe quel domaine métier :
+
+- **Prise de rendez-vous** : « Je voudrais un rendez-vous mardi prochain » → RAG sur les disponibilités → LLM → confirmation vocale.
+- **Rédaction de devis** : « Fais-moi un devis pour 3 jours de dev » → RAG sur les tarifs → LLM → devis généré → TTS.
+- **Facture** : « Génère la facture du client X » → RAG sur les données client → LLM → facture → TTS.
+- **Répondeur téléphonique** : « Je suis absent, pouvez-vous rappeler ? » → STT → RAG sur les contacts → LLM → TTS.
+- **Support client** : « Comment réinitialiser mon mot de passe ? » → RAG sur la base de connaissances → LLM → réponse vocale.
+- **Assistant e-learning** : « Explique-moi les moments de vie » → RAG sur le cours → LLM → réponse vocale.
+
+## Questions à poser (exemples)
+
+Le POC est conçu pour répondre à des questions **en langage naturel**, sur le domaine ingéré :
+
+- « Je cherche un jeu de tir sur PC. »
+- « Quels jeux de stratégie sont disponibles ? »
+- « Un jeu gratuit sur navigateur avec des Romains ? »
+- « Je cherche un jeu de tank. »
+- « Quels jeux sont sortis en 2024 ? »
+- « Un jeu multijoueur en ligne ? »
+
+Le RAG (fallback mots-clés) cherche dans les descriptions des jeux ingérés. Le LLM répond **à partir du contexte** — pas d'invention.
+
+## Évolutions possibles
+
+- **RAG vectoriel** : réactiver l'embedding NVIDIA ou passer à un modèle local (`multilingual-e5-large`, `bge-m3`).
+- **Authentification** : JWT, multi-tenant, rôles.
+- **Limite d'historique** : N derniers messages, résumé automatique.
+- **Pagination** des messages.
+- **Bufferisation du streaming** par mot (mots collés).
+- **Modes** : texte seul, voix seule, mixte.
+- **Intégrations** : calendrier (prise de RV), CRM (devis, factures), téléphonie (répondeur).
+- **Observabilité** : logs structurés, métriques, traces.
+- **CI/CD** : GitHub Actions (lint, tests, build).
+- **Déploiement** : Render, Fly.io, Railway.
+- **Sécurité** : rate limiting, validation des entrées, OWASP.
+
+
 Assistant vocal de bout en bout : **STT → RAG → LLM streaming → TTS**.
 
 - **Backend** : FastAPI, SQLite, LangChain, NVIDIA AI Endpoints, faster-whisper, Piper.
