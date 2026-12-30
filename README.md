@@ -1,5 +1,9 @@
 # Voices — Assistant vocal RAG (POC)
 
+## Démo
+
+[![Démo Voices POC](https://img.youtube.com/vi/8l9-ps7G5Wg/maxresdefault.jpg)](https://youtu.be/8l9-ps7G5Wg)
+
 ## Contexte et cas d'usage
 
 Ce POC est un **assistant vocal RAG** : il transcrit une question, cherche le contexte pertinent dans une base (RAG), génère une réponse en streaming (LLM) et la restitue à voix haute.
